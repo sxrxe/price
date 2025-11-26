@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>動画制作 料金表</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0066cc;
+            --dark-blue: #003d82;
+            --black: #1a1a1a;
+            --gray-light: #f5f5f7;
+            --gray-medium: #d2d2d7;
+            --gray-dark: #6f6f77;
+            --white: #ffffff;
+            --accent: #0a84ff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        /* ナビゲーション */
+        .navbar {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--black) 100%);
+            color: var(--white);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .tagline {
+            font-size: 0.9em;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        /* ヒーロー */
+        .hero {
+            background: linear-gradient(135deg, #0066cc 0%, #003d82 100%);
+            color: var(--white);
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3.5em;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5em;
+            opacity: 0.95;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .hero-description {
+            font-size: 1.1em;
+            opacity: 0.85;
+        }
+
+        /* コンテナ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        /* セクション */
+        .pricing-section {
+            margin-bottom: 80px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        .section-icon {
+            font-size: 2.5em;
+            flex-shrink: 0;
+        }
+
+        .section-header h2 {
+            font-size: 2em;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: var(--black);
+        }
+
+        .section-header p {
+            font-size: 0.95em;
+            color: var(--gray-dark);
+            margin-top: 5px;
+            width: 100%;
+        }
+
+        /* プライシングカード */
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .pricing-cards.single-row {
+            grid-template-columns: 1fr;
+            max-width: 600px;
+        }
+
+        .pricing-cards.triple-row {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .pricing-cards.double-row {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border: 1px solid var(--gray-light);
+            border-radius: 12px;
+            padding: 40px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .pricing-card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: 0 12px 30px rgba(0, 102, 204, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .card-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .card-header h3 {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .card-subtitle {
+            font-size: 0.85em;
+            color: var(--gray-dark);
+            margin-top: 5px;
+        }
+
+        .card-description {
+            font-size: 0.9em;
+            color: var(--gray-dark);
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        /* プライシング表示 */
+        .card-pricing {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .price-item.highlight-item {
+            background: var(--gray-light);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin: 0 -15px;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        .duration {
+            font-size: 0.95em;
+            color: var(--gray-dark);
+        }
+
+        .amount {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .price-item.highlight-item .amount {
+            color: var(--dark-blue);
+        }
+
+        /* アイテムリスト */
+        .card-items {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--gray-light);
+            font-size: 0.95em;
+        }
+
+        .item-row:last-child {
+            border-bottom: none;
+        }
+
+        .item-row.highlight-row {
+            background: var(--gray-light);
+            padding: 14px 15px;
+            margin: 0 -15px;
+            border-radius: 8px;
+            border-bottom: none;
+        }
+
+        .item-row .price {
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .item-row.highlight-row .price {
+            color: var(--dark-blue);
+        }
+
+        .card-note {
+            font-size: 0.85em;
+            color: var(--gray-dark);
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .info-box-small {
+            background: #f0f7ff;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-blue);
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: var(--gray-dark);
+        }
+
+        .bulk-card {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.03) 0%, rgba(0, 61, 130, 0.03) 100%);
+        }
+
+        /* 情報セクション */
+        .info-section {
+            background: var(--gray-light);
+            border-radius: 12px;
+            padding: 50px 40px;
+            margin-bottom: 60px;
+        }
+
+        .info-box h3 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--black);
+        }
+
+        .info-list {
+            list-style: none;
+            display: grid;
+            gap: 15px;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--gray-dark);
+        }
+
+        .info-list li::before {
+            content: '✓';
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-size: 1.2em;
+        }
+
+        /* CTA セクション */
+        .cta-section {
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--black) 100%);
+            border-radius: 16px;
+            color: var(--white);
+            margin-bottom: 60px;
+        }
+
+        .cta-section h2 {
+            font-size: 2.2em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .cta-section p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ボタン */
+        .btn {
+            padding: 16px 40px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: -0.2px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #0a6ee0;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(10, 132, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--dark-blue);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-light);
+            transform: translateY(-2px);
+        }
+
+        /* フッター */
+        .footer {
+            background: var(--black);
+            color: var(--gray-medium);
+            text-align: center;
+            padding: 30px 40px;
+            font-size: 0.9em;
+            border-top: 1px solid var(--gray-medium);
+        }
+
+        /* レスポンシブ */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 0;
+            }
+
+            .nav-content {
+                padding: 0 20px;
+            }
+
+            .logo {
+                font-size: 1.2em;
+            }
+
+            .hero {
+                padding: 50px 20px;
+            }
+
+            .hero-title {
+                font-size: 2.5em;
+            }
+
+            .container {
+                padding: 40px 20px;
+            }
+
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cta-section {
+                padding: 40px 20px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ナビゲーション -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <h1 class="logo">🎬 VIDEO PRODUCTION</h1>
+            <p class="tagline">Professional Video Creation Service</p>
+        </div>
+    </nav>
+
+    <!-- ヒーロー -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">動画制作 料金表</h1>
+            <p class="hero-subtitle">YouTube・Instagram・TikTok対応</p>
+        </div>
+    </section>
+
+    <!-- メインコンテンツ -->
+    <div class="container">
+        
+        <!-- 横型動画 -->
+        <section class="pricing-section">
+            <div class="section-header">
+                <div class="section-icon">🎬</div>
+                <div>
+                    <h2>横型動画</h2>
+                    <p>YouTube・店舗PV・企業向け</p>
+                </div>
+            </div>
+
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <div class="card-header">
+                        <h3>YouTube長尺</h3>
+                        <p class="card-subtitle">基本編集料金</p>
+                    </div>
+                    <div class="card-pricing">
+                        <div class="price-item">
+                            <span class="duration">5〜10分</span>
+                            <span class="amount">¥12,000〜25,000</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="duration">15分</span>
+                            <span class="amount">¥30,000</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="duration">16分〜</span>
+                            <span class="amount">+¥1,000/分</span>
+                        </div>
+                        <div class="price-item highlight-item">
+                            <span class="duration">簡易編集</span>
+                            <span class="amount">¥15,000</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--gray-light);">
+                        <p style="font-size: 0.9em; color: var(--gray-dark); margin-bottom: 12px; font-weight: 600;">📅 納期オプション</p>
+                        <div class="price-item">
+                            <span class="duration">通常納期</span>
+                            <span class="amount">5〜7営業日</span>
+                        </div>
+                        <div class="price-item highlight-item">
+                            <span class="duration">特急納期（即日〜2〜3日）</span>
+                            <span class="amount">+¥10,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="card-header">
+                        <h3>ジャンル別編集</h3>
+                        <p class="card-subtitle">カスタマイズ対応</p>
+                    </div>
+                    <div class="card-items">
+                        <div class="item-row">
+                            <span>店舗PV</span>
+                            <span class="price">¥25,000〜</span>
+                        </div>
+                        <div class="item-row">
+                            <span>採用動画</span>
+                            <span class="price">¥20,000〜</span>
+                        </div>
+                        <div class="item-row">
+                            <span>会社紹介動画</span>
+                            <span class="price">¥20,000〜</span>
+                        </div>
+                        <div class="item-row">
+                            <span>イベント動画</span>
+                            <span class="price">¥20,000〜</span>
+                        </div>
+                        <div class="item-row highlight-row">
+                            <span>マニュアル動画</span>
+                            <span class="price">¥50,000〜</span>
+                        </div>
+                    </div>
+                    <p class="card-note">（講習・研修動画）ご要望に応じてカスタマイズ</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 縦型動画 -->
+        <section class="pricing-section">
+            <div class="section-header">
+                <div class="section-icon">📱</div>
+                <div>
+                    <h2>縦型動画</h2>
+                    <p>Shorts・Reels・TikTok</p>
+                </div>
+            </div>
+
+            <div class="pricing-cards triple-row">
+                <div class="pricing-card">
+                    <div class="card-header">
+                        <h3>ライト編集</h3>
+                    </div>
+                    <p class="card-description">テロップのみ、強調カラー可、カット対応</p>
+                    <div class="card-pricing">
+                        <div class="price-item highlight-item">
+                            <span class="duration">ライト編集</span>
+                            <span class="amount">¥3,500〜</span>
+                        </div>
+                    </div>
+                    <p class="card-note">テロップ・BGM・簡易エフェクト含む</p>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="card-header">
+                        <h3>ミドル編集</h3>
+                    </div>
+                    <p class="card-description">複数カットつなぎ、簡易アニメーション追加</p>
+                    <div class="card-pricing">
+                        <div class="price-item highlight-item">
+                            <span class="duration">ミドル編集</span>
+                            <span class="amount">¥5,000〜</span>
+                        </div>
+                    </div>
+                    <p class="card-note">複数カット・簡易アニメーション含む</p>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="card-header">
+                        <h3>フルアニメーション</h3>
+                    </div>
+                    <p class="card-description">高品質なアニメーション演出</p>
+                    <div class="card-pricing">
+                        <div class="price-item highlight-item">
+                            <span class="duration">フルアニメーション</span>
+                            <span class="amount">要相談</span>
+                        </div>
+                    </div>
+                    <p class="card-note">横型長尺同等の料金目安</p>
+                </div>
+            </div>
+
+            <div class="info-box-small">
+                <p>※ バルク依頼時は大幅値下げ可能です（下記参照）</p>
+            </div>
+        </section>
+
+        <!-- 撮影 -->
+        <section class="pricing-section">
+            <div class="section-header">
+                <div class="section-icon">🎥</div>
+                <div>
+                    <h2>撮影</h2>
+                    <p>スマホ・ビデオカメラ対応</p>
+                </div>
+            </div>
+
+            <div class="pricing-cards single-row">
+                <div class="pricing-card">
+                    <div class="card-items">
+                        <div class="item-row">
+                            <span>スマホ撮影</span>
+                            <span class="price">¥17,000</span>
+                        </div>
+                        <div class="item-row highlight-row">
+                            <span>ビデオカメラ撮影（FX3など）</span>
+                            <span class="price">¥25,000</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--gray-light);">
+                        <p style="font-size: 0.9em; color: var(--gray-dark); margin-bottom: 12px; font-weight: 600;">🚗 交通費</p>
+                        <div class="item-row">
+                            <span>23区内</span>
+                            <span class="price">無料</span>
+                        </div>
+                        <div class="item-row">
+                            <span>遠方</span>
+                            <span class="price">別途請求</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 企画・台本 -->
+        <section class="pricing-section">
+            <div class="section-header">
+                <div class="section-icon">📝</div>
+                <div>
+                    <h2>企画・台本制作</h2>
+                    <p>コンセプト開発から台本制作まで</p>
+                </div>
+            </div>
+
+            <div class="pricing-cards single-row">
+                <div class="pricing-card">
+                    <div class="card-items">
+                        <div class="item-row">
+                            <span>企画</span>
+                            <span class="price">¥20,000〜</span>
+                        </div>
+                        <div class="item-row">
+                            <span style="font-size: 0.85em; color: var(--gray-dark);">（コンセプト＋競合分析＋リサーチ含む）</span>
+                        </div>
+                        <div class="item-row">
+                            <span>台本（単発）</span>
+                            <span class="price">要見積</span>
+                        </div>
+                        <div class="item-row">
+                            <span style="font-size: 0.85em; color: var(--gray-dark);">（文字数換算）</span>
+                        </div>
+                        <div class="item-row highlight-row">
+                            <span>複数本セット依頼（バルク）</span>
+                            <span class="price">無料</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 追加オプション -->
+        <section class="pricing-section">
+            <div class="section-header">
+                <div class="section-icon">⚙️</div>
+                <div>
+                    <h2>追加オプション</h2>
+                    <p>各種オプションサービス</p>
+                </div>
+            </div>
+
+            <div class="pricing-cards double-row">
+                <div class="pricing-card">
+                    <div class="card-header">
+                        <h3>修正対応</h3>
+                    </div>
+                    <div class="card-items">
+                        <div class="item-row">
+                            <span>無料修正</span>
+                            <span class="price">2回まで</span>
+                        </div>
+                        <div class="item-row">
+                            <span>3回目以降</span>
+                            <span class="price">別途料金</span>
+                        </div>
+                        <div class="item-row">
+                            <span>大幅なコンセプト変更</span>
+                            <span class="price">要相談</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="card-header">
+                        <h3>編集データ譲渡</h3>
+                    </div>
+                    <div class="card-items">
+                        <div class="item-row highlight-row">
+                            <span>プロジェクトファイル提供</span>
+                            <span class="price">¥25,000〜50,000</span>
+                        </div>
+                        <div class="item-row">
+                            <span style="font-size: 0.85em; color: var(--gray-dark);">（複雑度により変動）</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- バルク割引 -->
+        <section class="pricing-section">
+            <div class="section-header">
+                <div class="section-icon">📦</div>
+                <div>
+                    <h2>運用・バルク割引</h2>
+                    <p>複数本まとめ発注で大幅値下げ</p>
+                </div>
+            </div>
+
+            <div class="pricing-cards single-row">
+                <div class="pricing-card bulk-card">
+                    <div class="card-header">
+                        <h3>ボリュームプラン</h3>
+                    </div>
+                    <div class="card-items">
+                        <div class="item-row">
+                            <span>5本パック</span>
+                            <span class="price">要相談</span>
+                        </div>
+                        <div class="item-row">
+                            <span>10本パック</span>
+                            <span class="price">要相談</span>
+                        </div>
+                        <div class="item-row highlight-row">
+                            <span>20本パック</span>
+                            <span class="price">要相談</span>
+                        </div>
+                    </div>
+                    <p class="card-note">柔軟に調整可能。本数が多いほどお得です</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 重要な注記 -->
+        <section class="info-section">
+            <div class="info-box">
+                <h3>📌 ご依頼前にご確認ください</h3>
+                <ul class="info-list">
+                    <li>料金は税抜きです</li>
+                    <li>納期は内容により変動します</li>
+                    <li>特急対応は横型動画のみ +¥10,000</li>
+                    <li>修正は大幅な方向転換の場合、別途相談させていただきます</li>
+                    <li>打ち合わせ・お見積りは無料です</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <h2>ご依頼・お問い合わせ</h2>
+            <p>見積り無料。ご不明な点はお気軽にご相談ください</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" id="downloadBtn">📄 料金表をダウンロード</button>
+                <button class="btn btn-secondary" id="inquiryBtn">✉️ お問い合わせ</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <p>&copy; 2024 Video Production Service. All rights reserved.</p>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        // PDFダウンロード処理
+        function downloadPDF() {
+            const element = document.querySelector('.container');
+            const opt = {
+                margin: 15,
+                filename: '動画制作料金表.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+            };
+
+            if (typeof html2pdf !== 'undefined') {
+                html2pdf().set(opt).from(element).save();
+            } else {
+                alert('PDFライブラリを読み込み中です。少しお待ちください。');
+            }
+        }
+
+        // お問い合わせメール処理
+        function sendInquiry() {
+            const email = 'sxrxe@outlook.jp';
+            const subject = '動画制作のお問い合わせ';
+            const body = 'お世話になっています。\n\n動画制作に関するお問い合わせです。\n\nご返答よろしくお願いいたします。';
+            
+            window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        // ページ読み込み時
+        document.addEventListener('DOMContentLoaded', function() {
+            const downloadBtn = document.getElementById('downloadBtn');
+            const inquiryBtn = document.getElementById('inquiryBtn');
+            
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', downloadPDF);
+            }
+            
+            if (inquiryBtn) {
+                inquiryBtn.addEventListener('click', sendInquiry);
+            }
+        });
+    </script>
